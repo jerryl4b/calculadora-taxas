@@ -1,6 +1,6 @@
-# App Template
+# Calculadora de Taxas
 
-Modelo inicial para novos aplicativos web progressivos (PWA), hospedados no GitHub Pages.
+Aplicação pra calcular taxas.
 
 ## Começando 
 

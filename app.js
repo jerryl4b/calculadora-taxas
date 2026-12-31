@@ -36,6 +36,15 @@ function calcular() {
   const valor = Number(document.getElementById("valor").value);
   let total = 0;
   let parcela = 0;
+
+  if (!(valor > 0)) {
+    for (let i = 0; i < taxas.length; i++) {
+      linhas[i].cells[1].textContent = "--";
+      linhas[i].cells[2].textContent = "--";
+    }
+    return;
+  }
+
   for (let i = 0; i < taxas.length; i++) {
 
     total = valor / (1 - taxas[i]);
