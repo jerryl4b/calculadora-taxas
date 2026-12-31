@@ -22,5 +22,21 @@ module.exports = {
   navigateFallback: "index.html",
   cleanupOutdatedCaches: true,
   clientsClaim: true,
-  skipWaiting: true
+  skipWaiting: true,
+
+  runtimeCaching: [
+    {
+      urlPattern: /^https:\/\/jerryl4b\.github\.io\/mvp\/mvp\.css$/,
+      handler: "StaleWhileRevalidate",
+      options: {
+        cacheName: `${appId}-mvp-css`,
+        cacheableResponse: {
+          statuses: [0, 200]
+        },
+        expiration: {
+          maxEntries: 1
+        }
+      }
+    }
+  ]
 };

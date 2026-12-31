@@ -16,8 +16,6 @@ O workflow publica automaticamente cada atualização enviada à branch `main`.
 ## Estrutura
 
 - `index.html`: estrutura semântica da aplicação.
-- `app.css`: estilos da aplicação.
-- `exemplo.html`: modelos de tela para copiar.
 - `app.js`: ponto de entrada do JavaScript e registro do service worker.
 - `manifest.json`: metadados usados na instalação como PWA.
 - `icon.svg`: ícone do aplicativo; os PNGs para instalação são gerados a partir dele no build.
@@ -31,9 +29,13 @@ O diretório `dist/` e o arquivo `sw.js` são gerados durante o build; não prec
 
 ## Estilos
 
-O visual fica em `app.css`, um arquivo local que pode ser editado à vontade. Cores, arredondamento e espaçamentos estão no bloco **1. Tema**, no topo.
+O template carrega o MVP.css diretamente do GitHub Pages:
 
-Para montar telas, abra `exemplo.html` e copie o bloco desejado (cada um tem um comentário). O `exemplo.html` pode ser apagado quando não for mais útil.
+`https://jerryl4b.github.io/mvp/mvp.css`
+
+O atributo `color-mode="user"` permite que o tema claro/escuro acompanhe a preferência do sistema. Não é necessário criar um arquivo CSS local para começar.
+
+O Workbox aplica `StaleWhileRevalidate` ao MVP.css: usa a cópia em cache imediatamente e verifica atualizações em segundo plano. Na primeira visita com conexão, o `app.js` busca o CSS novamente para que ele já fique disponível offline.
 
 ## Ícones
 
@@ -56,6 +58,7 @@ O Workbox gera o Service Worker durante o build:
 
 - **Precache:** armazena os arquivos estáticos do aplicativo durante a instalação/atualização.
 - **Navegação:** usa `index.html` como fallback offline para rotas do aplicativo.
+- **MVP.css:** usa `StaleWhileRevalidate` para atualizar o CSS externo sem bloquear a exibição da cópia armazenada.
 - **Limpeza:** remove caches de precache obsoletos gerenciados pelo Workbox.
 
 O identificador de cache é derivado de `GITHUB_REPOSITORY` durante a publicação, isolando os aplicativos mesmo quando compartilham o domínio `jerryl4b.github.io`. Em builds locais, usa o nome da pasta do projeto.
