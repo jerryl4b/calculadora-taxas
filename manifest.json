@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Novo aplicativo",
-  "short_name": "Novo app",
-  "description": "Um novo aplicativo web.",
+  "name": "Calculadora de Taxas",
+  "short_name": "Calculadora de Taxas",
+  "description": "Uma calculadora de taxas simples.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

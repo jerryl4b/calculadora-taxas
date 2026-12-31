@@ -1,5 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fundo preenchido -->
   <rect width="512" height="512" fill="#1769aa"/>
-  <path d="M256 92 414 368h-72l-86-151-86 151H98L256 92Z" fill="#fff"/>
-  <circle cx="256" cy="337" r="35" fill="#1769aa"/>
+
+  <!-- Corpo da calculadora -->
+  <rect x="164" y="100" width="184" height="312"
+        rx="24" fill="#ffffff"/>
+
+  <!-- Visor -->
+  <rect x="190" y="128" width="132" height="64"
+        rx="8" fill="#1769aa"/>
+
+  <!-- Botões -->
+  <g fill="#1769aa">
+    <rect x="190" y="218" width="34" height="34" rx="7"/>
+    <rect x="239" y="218" width="34" height="34" rx="7"/>
+    <rect x="288" y="218" width="34" height="34" rx="7"/>
+
+    <rect x="190" y="269" width="34" height="34" rx="7"/>
+    <rect x="239" y="269" width="34" height="34" rx="7"/>
+    <rect x="288" y="269" width="34" height="34" rx="7"/>
+
+    <rect x="190" y="320" width="34" height="34" rx="7"/>
+    <rect x="239" y="320" width="34" height="34" rx="7"/>
+    <rect x="288" y="320" width="34" height="34" rx="7"/>
+  </g>
+
+  <!-- Botão de resultado -->
+  <rect x="288" y="371" width="34" height="20"
+        rx="7" fill="#082f60"/>
 </svg>

@@ -14,3 +14,41 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
   });
 }
+
+const taxas = [
+  0.0209,
+  0.0499,
+  0.1086,
+  0.1224,
+  0.1459,
+  0.1552,
+  0.1622,
+  0.1850,
+  0.1976,
+  0.2099,
+  0.2199,
+  0.2259,
+  0.2299
+];
+
+function calcular() {
+  const linhas = document.querySelectorAll("#resultados tr");
+  const valor = Number(document.getElementById("valor").value);
+  let total = 0;
+  let parcela = 0;
+  for (let i = 0; i < taxas.length; i++) {
+
+    total = valor / (1 - taxas[i]);
+
+    if (i < 2) {
+      parcela = total;
+    } else {
+      parcela = total / i;
+    }
+    total = total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    parcela = parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    linhas[i].cells[1].textContent = total;
+    linhas[i].cells[2].textContent = parcela;
+
+  }
+}
