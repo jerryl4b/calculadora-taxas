@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" color="user">
 
 <head>
   <meta charset="utf-8">
@@ -12,7 +12,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="https://unpkg.com/mvp.css">
   <script src="./app.js" defer></script>
 </head>
 
@@ -22,11 +22,14 @@
       Calculadora de Taxas
     </h1>
   </header>
+
   <main>
     <section>
       <label>Valor a receber:
         <input id="valor" type="number" oninput="calcular()">
       </label>
+    </section>
+    <section>
       <table>
         <thead>
           <tr>
