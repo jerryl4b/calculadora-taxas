@@ -114,12 +114,12 @@ table {
   background: var(--cor-superficie);
   border: 1px solid var(--cor-borda); border-radius: var(--raio);
   overflow: hidden;
-  font-size: .875rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 th, td { padding: .6rem .4rem; text-align: right; }
 th:first-child, td:first-child { text-align: left; }
-th { font-size: .75rem; color: var(--cor-suave); border-bottom: 1px solid var(--cor-borda); }
+th { font-size: .8125rem; color: var(--cor-suave); border-bottom: 1px solid var(--cor-borda); }
 tbody tr:nth-child(even) { background: var(--cor-fundo); }
 
 /* ===== 7. Modal ===== */
