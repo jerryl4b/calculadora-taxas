@@ -1,0 +1,13 @@
+{
+  "name": "app-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modelo inicial de aplicativo PWA para GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/prepare-build.cjs && workbox generateSW workbox-config.cjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "workbox-cli": "7.4.1"
+  }
+}
