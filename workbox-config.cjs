@@ -9,21 +9,34 @@ const appId = repositoryName || path.basename(__dirname);
 module.exports = {
   cacheId: appId,
 
-  globDirectory: "dist",
-  globPatterns: [
-    "**/*.{html,js,css,svg,png,webp,jpg,jpeg,ico,json,webmanifest}"
-  ],
-  globIgnores: [
-    "sw.js"
-  ],
-
+  // Sem precache: a regra é internet primeiro, cache só quando offline.
   swDest: "dist/sw.js",
 
-  navigateFallback: "index.html",
   cleanupOutdatedCaches: true,
   clientsClaim: true,
   skipWaiting: true,
 
-  // Registrado antes do precache: atende "internet primeiro".
-  importScripts: ["sw-online-first.js"]
+  runtimeCaching: [
+    {
+      // Arquivos do app e o MVP.css.
+      urlPattern: ({ url }) =>
+        url.href.startsWith(self.registration.scope) ||
+        url.href === "https://jerryl4b.github.io/mvp/mvp.css",
+      handler: "NetworkFirst",
+      options: {
+        cacheName: `${appId}-online`,
+        networkTimeoutSeconds: 3,
+        cacheableResponse: {
+          statuses: [0, 200]
+        },
+        plugins: [
+          {
+            // Confere com o servidor em vez de reaproveitar o cache do navegador.
+            requestWillFetch: async ({ request }) =>
+              new Request(request, { cache: "no-cache" })
+          }
+        ]
+      }
+    }
+  ]
 };

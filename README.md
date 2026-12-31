@@ -35,7 +35,7 @@ O template carrega o MVP.css diretamente do GitHub Pages:
 
 O atributo `color-mode="user"` permite que o tema claro/escuro acompanhe a preferência do sistema. Não é necessário criar um arquivo CSS local para começar.
 
-O MVP.css segue a mesma regra do app: internet primeiro, cópia guardada só offline. Na primeira visita, o `app.js` busca o CSS novamente para que ele já fique disponível offline.
+O MVP.css segue a mesma regra do app: internet primeiro, cópia guardada só offline.
 
 ## Ícones
 
@@ -54,10 +54,11 @@ O comando gera a pasta `dist/`, pronta para publicação. O `package-lock.json` 
 
 ## Cache e funcionamento offline
 
-O app usa **internet primeiro**: com conexão, abre sempre a versão publicada mais recente; sem conexão (ou com rede muito lenta, acima de 3 segundos), usa a cópia guardada.
+O Workbox gera o Service Worker durante o build, a partir do `workbox-config.cjs`, com a estratégia `NetworkFirst`:
 
-- **`sw-online-first.js`:** aplica essa regra aos arquivos do app e ao MVP.css.
-- **Precache (Workbox):** guarda os arquivos na instalação, para o app já funcionar offline.
+- **Com internet:** abre sempre a versão publicada mais recente.
+- **Sem internet (ou com rede acima de 3 segundos):** usa a cópia guardada.
+- **Primeira visita:** o `app.js` busca de novo a página, o CSS e os scripts para guardá-los. Outros arquivos ficam disponíveis offline depois de usados uma vez.
 
 O identificador de cache é derivado de `GITHUB_REPOSITORY` durante a publicação, isolando os aplicativos mesmo quando compartilham o domínio `jerryl4b.github.io`. Em builds locais, usa o nome da pasta do projeto.
 

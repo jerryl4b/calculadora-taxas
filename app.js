@@ -1,15 +1,18 @@
 // Código principal do aplicativo.
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  // Na primeira visita, o CSS externo é carregado antes de o service worker
-  // assumir a página. Buscá-lo novamente o coloca no cache para uso offline.
-  if (!navigator.serviceWorker.controller) {
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      for (const { href } of document.querySelectorAll('link[rel="stylesheet"]')) {
-        fetch(href, { mode: "no-cors" }).catch(() => {});
-      }
-    }, { once: true });
-  }
+  // Quando o service worker assume a página, busca de novo os arquivos dela
+  // para que fiquem guardados para uso offline.
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    const urls = [
+      location.href,
+      ...[...document.querySelectorAll("link[href], script[src]")]
+        .map((element) => element.href || element.src)
+    ];
+    for (const url of urls) {
+      fetch(url, { mode: "no-cors" }).catch(() => {});
+    }
+  });
 
   window.addEventListener("load", async () => {
     try {
