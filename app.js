@@ -74,3 +74,9 @@ function calcular() {
 
   }
 }
+
+function ocultarTeclado(event) {
+  if (event === 'Enter') {
+    event.target.blur();
+  }
+}
