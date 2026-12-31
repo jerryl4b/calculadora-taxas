@@ -33,7 +33,7 @@ h1 { font-size: 1.25rem; }
 h2 { font-size: 1.1rem; }
 h3 { font-size: 1rem; }
 p { margin: 0 0 .5rem; }
-small { color: var(--cor-suave); }
+small { font-size: 1rem; color: var(--cor-suave); }
 a { color: var(--cor-destaque); }
 
 /* ===== 3. Layout: topo, conteúdo, navegação ===== */
@@ -117,9 +117,9 @@ table {
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
-th, td { padding: .6rem .4rem; text-align: right; }
+th, td { padding: .6rem .25rem; text-align: right; }
 th:first-child, td:first-child { text-align: left; }
-th { font-size: .8125rem; color: var(--cor-suave); border-bottom: 1px solid var(--cor-borda); }
+th { font-weight: 500; color: var(--cor-suave); border-bottom: 1px solid var(--cor-borda); }
 tbody tr:nth-child(even) { background: var(--cor-fundo); }
 
 /* ===== 7. Modal ===== */
