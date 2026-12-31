@@ -74,9 +74,3 @@ function calcular() {
 
   }
 }
-
-valor.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') {
-    valor.blur();
-  }
-});
