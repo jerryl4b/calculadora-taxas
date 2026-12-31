@@ -10,7 +10,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
         .map((element) => element.href || element.src)
     ];
     for (const url of urls) {
-      fetch(url, { mode: "no-cors" }).catch(() => {});
+      fetch(url, { mode: "no-cors" }).catch(() => { });
     }
   });
 
@@ -74,3 +74,9 @@ function calcular() {
 
   }
 }
+
+valor.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    valor.blur();
+  }
+});
