@@ -76,8 +76,7 @@ function calcular() {
 }
 
 function ocultarTeclado(event) {
-  if (event === 'Enter' | event === 'NumpadEnter') {
-    event.preventDefault();
+  if (event === 'Enter') {
     event.target.blur();
   }
 }
