@@ -99,7 +99,6 @@ function calcular() {
 
   }
 }
-
 function ocultarTeclado(event) {
   if (event.key === 'Enter') {
     event.preventDefault();
