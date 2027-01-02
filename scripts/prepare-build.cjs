@@ -35,6 +35,12 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
 
+// Identifica a versão publicada, para o app avisar quando houver outra.
+fs.writeFileSync(
+  path.join(output, "version.txt"),
+  process.env.GITHUB_SHA || "local"
+);
+
 async function generateIcons() {
   const source = path.join(root, "icon.svg");
   const { width } = await sharp(source).metadata();

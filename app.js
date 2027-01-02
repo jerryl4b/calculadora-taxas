@@ -28,6 +28,31 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 
+// Avisa quando uma versão nova for publicada com o app já aberto.
+let versaoAtual;
+
+async function verificarAtualizacao() {
+  try {
+    const resposta = await fetch("./version.txt", { cache: "no-store" });
+    if (!resposta.ok) return;
+
+    const versao = await resposta.text();
+    versaoAtual ??= versao;
+
+    if (versao !== versaoAtual) {
+      document.getElementById("atualizacao").showModal();
+    }
+  } catch {
+    // Sem internet e sem cópia guardada: tenta de novo na próxima vez.
+  }
+}
+
+verificarAtualizacao();
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") verificarAtualizacao();
+});
+
 const taxas = [
   0.0209,
   0.0499,
